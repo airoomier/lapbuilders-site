@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lap Builders — Test sürümünü indir</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#111318; --panel:#1a1d24; --line:#2a2f3a; --text:#e9ecf2; --muted:#9aa3b2; --accent:#ff6a2b; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; background: radial-gradient(1200px 600px at 70% -10%, #2a1a12 0%, var(--bg) 55%); color:var(--text);
+         font-family: Barlow, system-ui, sans-serif; display:flex; align-items:center; justify-content:center; padding:32px 16px; }
+  main { width:100%; max-width:640px; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:36px 32px; }
+  h1 { font-family:"Barlow Condensed", sans-serif; font-weight:800; font-size:48px; letter-spacing:.5px; margin:0; }
+  .tag { color:var(--muted); margin:4px 0 28px; font-size:17px; }
+  .btn { display:block; text-align:center; background:var(--accent); color:#fff; text-decoration:none; font-family:"Barlow Condensed", sans-serif;
+         font-weight:700; font-size:26px; letter-spacing:.5px; padding:16px 20px; border-radius:10px; }
+  .btn:hover { filter:brightness(1.08); }
+  .meta { color:var(--muted); font-size:14px; text-align:center; margin:10px 0 28px; }
+  h2 { font-family:"Barlow Condensed", sans-serif; font-size:22px; margin:0 0 10px; }
+  ol { margin:0 0 22px; padding-left:22px; line-height:1.6; }
+  li { margin-bottom:4px; }
+  code { background:#0d0f13; border:1px solid var(--line); border-radius:5px; padding:1px 6px; font-size:14px; }
+  .en { border-top:1px solid var(--line); padding-top:18px; color:var(--muted); font-size:14px; line-height:1.6; }
+  .accent { color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>LAP <span class="accent">BUILDERS</span></h1>
+  <p class="tag">Build tracks together. Race them in seconds.</p>
+
+  <a class="btn" href="/indir/LapBuilders-Windows.zip">TEST SÜRÜMÜNÜ İNDİR</a>
+  <p class="meta">Windows 64-bit · ~40 MB · her zaman en son sürüm<span id="ver"></span></p>
+
+  <h2>Kurulum</h2>
+  <ol>
+    <li>Zip'i bir klasöre <b>çıkar</b> (zip'in içinden çalıştırma).</li>
+    <li><b>Steam açık olsun</b>: arkadaşlarla internetten oynamak Steam üzerinden çalışıyor.</li>
+    <li><code>Lap Builders.exe</code>'yi aç. Windows "bilinmeyen yayıncı" uyarısı verirse <b>Ek bilgi → Yine de çalıştır</b>.</li>
+    <li>Yeni sürüm çıkınca eski klasörü silip yenisini çıkarman yeterli; pistlerin ve ayarların kaybolmaz.</li>
+  </ol>
+
+  <h2>Arkadaşla oynamak</h2>
+  <ol>
+    <li>Biri <b>OYUN KUR (HOST)</b> der, lobide <b>Arkadaş davet et (Steam)</b> ile seni çağırır.</li>
+    <li>Davet Steam'den gelir; kabul edince lobiye girersin. Birlikte pist kurmak için lobide <b>BİRLİKTE KUR</b>.</li>
+  </ol>
+
+  <div class="en">
+    <b>English:</b> early test build for friends. Unzip, keep Steam running, start <code>Lap Builders.exe</code>
+    (SmartScreen: "More info" → "Run anyway"). Host a game and invite friends through Steam.
+  </div>
+</main>
+<script>
+  // Sürüm bilgisi (yayınlarken /indir/surum.txt yazılır; yoksa sessizce geçer)
+  fetch('/indir/surum.txt', {cache:'no-store'}).then(r => r.ok ? r.text() : '').then(t => {
+    t = (t || '').trim(); if (t && t.length < 60) document.getElementById('ver').textContent = ' · sürüm ' + t;
+  }).catch(() => {});
+</script>
+</body>
+</html>
