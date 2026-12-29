@@ -222,6 +222,7 @@ def page(code):
 <meta name="twitter:title" content="{html.escape(t['title'])}">
 <meta name="twitter:description" content="{html.escape(t['desc'])}">
 <meta name="twitter:image" content="{SITE}/img/og.jpg">
+<meta name="yandex-verification" content="6fc568afeda262c9">
 <meta name="author" content="Gürer Ilgar">
 <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1">
 <link rel="apple-touch-icon" href="/img/logo-180.png">
