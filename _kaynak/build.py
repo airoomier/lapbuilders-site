@@ -2,9 +2,10 @@
 """lapbuilders.com — EN (/) ve TR (/tr/) sayfalarını tek şablondan üretir.
 Kullanım: python3 _kaynak/build.py <site kökü>
 Metinler aşağıdaki T sözlüğünde; yeni dil = yeni sözlük + LANGS'e ekle."""
-import json, os, sys, html
+import json, os, sys, html, hashlib
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '.'
+CSSV = hashlib.md5(open(os.path.join(ROOT, 'site.css'), 'rb').read()).hexdigest()[:8]  # önbellek kırıcı
 SITE = 'https://lapbuilders.com'
 ZIP = '/indir/LapBuilders-Windows.zip'
 SOCIAL = {  # Gürer onaylayacak: hesap adları
@@ -193,7 +194,7 @@ def page(code):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/img/hero.webp" imagesrcset="{srcset('hero')}" imagesizes="100vw">
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/site.css?v={CSSV}">
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
