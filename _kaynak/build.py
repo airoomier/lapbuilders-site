@@ -68,6 +68,7 @@ T = {
   'foot': 'Lap Builders is an independent game made in Türkiye.',
   'other': 'Türkçe', 'suggest': 'Bu sayfanın Türkçesi var.', 'suggest_btn': 'Türkçe’ye geç',
   'ver': 'version',
+  'dev': 'Developer', 'dev_url': 'https://www.gurerilgar.com/en/',
  },
  'tr': {
   'lang': 'tr', 'locale': 'tr_TR',
@@ -109,6 +110,7 @@ T = {
   'foot': 'Lap Builders, Türkiye’de yapılan bağımsız bir oyun.',
   'other': 'English', 'suggest': 'This page is available in English.', 'suggest_btn': 'Switch to English',
   'ver': 'sürüm',
+  'dev': 'Geliştirici', 'dev_url': 'https://www.gurerilgar.com/',
  },
 }
 
@@ -154,7 +156,8 @@ def page(code):
                'applicationCategory': 'Game', 'genre': ['Racing', 'Arcade', 'Party'],
                'playMode': ['MultiPlayer', 'SinglePlayer'], 'numberOfPlayers': {'@type': 'QuantitativeValue', 'minValue': 1, 'maxValue': 8},
                'image': SITE + '/img/og.jpg', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
-               'sameAs': list(SOCIAL.values())}
+               'sameAs': list(SOCIAL.values()),
+               'author': {'@type': 'Person', 'name': 'Gürer Ilgar', 'url': t['dev_url']}}
     ld = json.dumps(game_ld, ensure_ascii=False) + '</script><script type="application/ld+json">' + json.dumps(faq_ld, ensure_ascii=False)
 
     return f'''<!DOCTYPE html>
@@ -281,6 +284,7 @@ def page(code):
   <div class="links"><p>{t['follow']}</p>{social}</div>
   <div class="links"><p>{t['contact']}</p>{mail}</div>
   <div class="small"><a class="logo" href="{path}">LAP <span>BUILDERS</span></a><p>{t['foot']}</p>
+  <p class="dev">{t['dev']}: <a href="{t['dev_url']}" rel="author">Gürer Ilgar</a></p>
   <p><a href="/" hreflang="en" lang="en">English</a> · <a href="/tr/" hreflang="tr" lang="tr">Türkçe</a></p><p>© 2026 Lap Builders</p></div>
 </footer>
 <script>

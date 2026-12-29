@@ -141,3 +141,5 @@ details p{color:var(--muted);margin:0 0 16px}
   .suggest{white-space:normal;width:calc(100% - 24px)}
 }
 @media (max-width:420px){.btn.sm{display:none}.minis{grid-template-columns:1fr}.tracks{grid-template-columns:1fr}}
+.foot .small .dev a{color:var(--text);text-decoration:none;border-bottom:1px solid var(--accent)}
+.foot .small .dev a:hover{color:var(--accent)}
