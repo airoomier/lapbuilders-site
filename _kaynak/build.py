@@ -126,15 +126,19 @@ ICON = {
 BIG = ('hero', 'drivers')  # 2560 ve 3840 px sürümleri de var (-l, -xl)
 
 
+def V(path):  # önbellek kırıcı: dosya değişince adres değişir
+    return f'{path}?v=' + hashlib.md5(open(os.path.join(ROOT, path.lstrip('/')), 'rb').read()).hexdigest()[:8]
+
+
 def srcset(name):
-    s = f'/img/{name}-s.webp 800w, /img/{name}.webp 1600w'
-    if name in BIG: s += f', /img/{name}-l.webp 2560w, /img/{name}-xl.webp 3840w'
+    s = f'{V(f"/img/{name}-s.webp")} 800w, {V(f"/img/{name}.webp")} 1600w'
+    if name in BIG: s += f', {V(f"/img/{name}-l.webp")} 2560w, {V(f"/img/{name}-xl.webp")} 3840w'
     return s
 
 
 def pic(name, alt, cls='', eager=False, sizes='(max-width: 800px) 100vw, 50vw'):
     load = 'eager" fetchpriority="high' if eager else 'lazy'
-    return (f'<img class="{cls}" src="/img/{name}.webp" srcset="{srcset(name)}" '
+    return (f'<img class="{cls}" src="{V(f'/img/{name}.webp')}" srcset="{srcset(name)}" '
             f'sizes="{sizes}" alt="{html.escape(alt)}" loading="{load}" decoding="async" width="1600" height="900">')
 
 
@@ -193,7 +197,7 @@ def page(code):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="/img/hero.webp" imagesrcset="{srcset('hero')}" imagesizes="100vw">
+<link rel="preload" as="image" href="{V('/img/hero.webp')}" imagesrcset="{srcset('hero')}" imagesizes="100vw">
 <link rel="stylesheet" href="/site.css?v={CSSV}">
 <script type="application/ld+json">{ld}</script>
 </head>
