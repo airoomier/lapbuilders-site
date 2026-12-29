@@ -8,14 +8,14 @@ ROOT = sys.argv[1] if len(sys.argv) > 1 else '.'
 CSS = open(os.path.join(ROOT, 'site.css'), encoding='utf-8').read().replace('\n', '')  # sayfaya gömülür (ek istek yok)
 SITE = 'https://lapbuilders.com'
 ZIP = '/indir/LapBuilders-Windows.zip'
-# 29 Ara (Gürer): hesaplar henüz açık değil, hello@ postası gelmiyor → gizli.
-# Açılınca satırı yorumdan çıkar / adresi yaz; alt kısım ve JSON-LD kendiliğinden dolar (llms.txt'ye de ekle).
+# 29 Ara (Gürer): sosyal hesaplar henüz açık değil → gizli.
+# Açılınca satırı yorumdan çıkar; alt kısım ve JSON-LD kendiliğinden dolar (llms.txt'ye de ekle).
 SOCIAL = {
     # 'YouTube': 'https://www.youtube.com/@lapbuilders',
     # 'TikTok': 'https://www.tiktok.com/@lapbuilders',
     # 'Instagram': 'https://www.instagram.com/lapbuilders/',
 }
-EMAIL = ''  # 'hello@lapbuilders.com'
+EMAIL = 'hello@lapbuilders.com'  # Cloudflare Email Routing → gurere@gmail.com (29 Ara)
 
 LANGS = {'en': '/', 'tr': '/tr/'}
 
@@ -337,7 +337,7 @@ def page(code):
 </section>
 
 </main>
-<footer class="foot{"" if links else " solo"}">
+<footer class="foot{(" duo" if not SOCIAL else "") if links else " solo"}">
   {links}
   <div class="small"><a class="logo" href="{path}">LAP <span>BUILDERS</span></a><p>{t['foot']}</p>
   <p class="dev">{t['dev']}: <a href="{t['dev_url']}" rel="author">Gürer Ilgar</a></p>
