@@ -163,3 +163,4 @@ details p{color:var(--muted);margin:0 0 16px}
 .glance dt{font-weight:600;color:var(--text)}
 .glance dd{margin:0;color:#c3c9d3}
 @media (max-width:560px){.glance div{grid-template-columns:1fr;gap:2px}}
+.foot.solo{grid-template-columns:1fr;text-align:center}

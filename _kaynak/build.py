@@ -8,12 +8,14 @@ ROOT = sys.argv[1] if len(sys.argv) > 1 else '.'
 CSS = open(os.path.join(ROOT, 'site.css'), encoding='utf-8').read().replace('\n', '')  # sayfaya gömülür (ek istek yok)
 SITE = 'https://lapbuilders.com'
 ZIP = '/indir/LapBuilders-Windows.zip'
-SOCIAL = {  # Gürer onaylayacak: hesap adları
-    'YouTube': 'https://www.youtube.com/@lapbuilders',
-    'TikTok': 'https://www.tiktok.com/@lapbuilders',
-    'Instagram': 'https://www.instagram.com/lapbuilders/',
+# 29 Ara (Gürer): hesaplar henüz açık değil, hello@ postası gelmiyor → gizli.
+# Açılınca satırı yorumdan çıkar / adresi yaz; alt kısım ve JSON-LD kendiliğinden dolar (llms.txt'ye de ekle).
+SOCIAL = {
+    # 'YouTube': 'https://www.youtube.com/@lapbuilders',
+    # 'TikTok': 'https://www.tiktok.com/@lapbuilders',
+    # 'Instagram': 'https://www.instagram.com/lapbuilders/',
 }
-EMAIL = 'hello@lapbuilders.com'
+EMAIL = ''  # 'hello@lapbuilders.com'
 
 LANGS = {'en': '/', 'tr': '/tr/'}
 
@@ -182,6 +184,7 @@ def page(code):
         f'<a class="soc" href="{u}" rel="me noopener" target="_blank" aria-label="{n}"><svg viewBox="0 0 24 24" aria-hidden="true">{ICON[n]}</svg><span>{n}</span></a>'
         for n, u in SOCIAL.items())
     mail = f'<a class="soc" href="mailto:{EMAIL}"><svg viewBox="0 0 24 24" aria-hidden="true">{ICON["mail"]}</svg><span>{EMAIL}</span></a>'
+    links = (f'<div class="links"><p>{t["follow"]}</p>{social}</div>' if SOCIAL else '') + (f'<div class="links"><p>{t["contact"]}</p>{mail}</div>' if EMAIL else '')
     alts = ''.join(f'<link rel="alternate" hreflang="{c}" href="{SITE}{p}">' for c, p in LANGS.items())
     alts += f'<link rel="alternate" hreflang="x-default" href="{SITE}/">'
     faq_ld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
@@ -191,13 +194,14 @@ def page(code):
                'applicationCategory': 'Game', 'genre': ['Racing', 'Arcade', 'Party'],
                'playMode': ['MultiPlayer', 'SinglePlayer'], 'numberOfPlayers': {'@type': 'QuantitativeValue', 'minValue': 1, 'maxValue': 8},
                'image': SITE + '/img/og.jpg', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
-               'sameAs': list(SOCIAL.values()),
                'author': {'@type': 'Person', 'name': 'Gürer Ilgar', 'url': t['dev_url']}}
     game_ld['screenshot'] = [SITE + f'/img/{n}.webp' for n in ('hero', 'editor', 'garage-all', 't-dino', 't-canyon')]
     game_ld['trailer'] = {'@type': 'VideoObject', 'name': t['video_alt'], 'description': t['video_alt'],
                           'thumbnailUrl': SITE + '/vid/dino-poster.jpg', 'contentUrl': SITE + f'/vid/dino-{code}.mp4',
                           'uploadDate': '2026-12-29', 'duration': 'PT14S'}
-    game_ld['publisher'] = {'@type': 'Organization', 'name': 'Lap Builders', 'url': SITE + '/', 'logo': SITE + '/img/logo-512.png', 'email': EMAIL}
+    game_ld['publisher'] = {'@type': 'Organization', 'name': 'Lap Builders', 'url': SITE + '/', 'logo': SITE + '/img/logo-512.png'}
+    if EMAIL: game_ld['publisher']['email'] = EMAIL
+    if SOCIAL: game_ld['sameAs'] = list(SOCIAL.values())
     site_ld = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Lap Builders', 'url': SITE + path, 'inLanguage': t['lang']}
     ld = json.dumps(site_ld, ensure_ascii=False) + '</script><script type="application/ld+json">' + json.dumps(game_ld, ensure_ascii=False) + '</script><script type="application/ld+json">' + json.dumps(faq_ld, ensure_ascii=False)
 
@@ -333,9 +337,8 @@ def page(code):
 </section>
 
 </main>
-<footer class="foot">
-  <div class="links"><p>{t['follow']}</p>{social}</div>
-  <div class="links"><p>{t['contact']}</p>{mail}</div>
+<footer class="foot{"" if links else " solo"}">
+  {links}
   <div class="small"><a class="logo" href="{path}">LAP <span>BUILDERS</span></a><p>{t['foot']}</p>
   <p class="dev">{t['dev']}: <a href="{t['dev_url']}" rel="author">Gürer Ilgar</a></p>
   <p><a href="/" hreflang="en" lang="en">English</a> · <a href="/tr/" hreflang="tr" lang="tr">Türkçe</a></p><p>© 2026 Lap Builders</p></div>
