@@ -80,7 +80,7 @@ T = {
   'foot': 'Lap Builders is an independent game made in Türkiye.',
   'other': 'Türkçe', 'suggest': 'Bu sayfanın Türkçesi var.', 'suggest_btn': 'Türkçe’ye geç',
   'ver': 'version',
-  'video_alt': 'Gameplay: racing through Dino Valley',
+  'video_alt': 'Dino Valley gameplay: a T-Rex grabs a kart, baby dinos and raptors flip cars, fireballs rain on the track',
   'dev': 'Developer', 'dev_url': 'https://www.gurerilgar.com/en/',
  },
  'tr': {
@@ -132,7 +132,7 @@ T = {
   'foot': 'Lap Builders, Türkiye’de yapılan bağımsız bir oyun.',
   'other': 'English', 'suggest': 'This page is available in English.', 'suggest_btn': 'Switch to English',
   'ver': 'sürüm',
-  'video_alt': 'Oynanış: Dinozor Vadisi’nde yarış',
+  'video_alt': 'Dinozor Vadisi oynanışı: T-Rex kartı kapıyor, yavru dinozorlar ve raptorlar arabaları deviriyor, piste ateş topları yağıyor',
   'dev': 'Geliştirici', 'dev_url': 'https://www.gurerilgar.com/',
  },
 }
@@ -197,7 +197,7 @@ def page(code):
                'author': {'@type': 'Person', 'name': 'Gürer Ilgar', 'url': t['dev_url']}}
     game_ld['screenshot'] = [SITE + f'/img/{n}.webp' for n in ('hero', 'editor', 'garage-all', 't-dino', 't-canyon')]
     game_ld['trailer'] = {'@type': 'VideoObject', 'name': t['video_alt'], 'description': t['video_alt'],
-                          'thumbnailUrl': SITE + '/vid/dino-poster.jpg', 'contentUrl': SITE + f'/vid/dino-{code}.mp4',
+                          'thumbnailUrl': SITE + '/vid/dino-poster.jpg', 'contentUrl': SITE + '/vid/dino-kaos-720-h264.mp4',
                           'uploadDate': '2026-12-29', 'duration': 'PT14S'}
     game_ld['publisher'] = {'@type': 'Organization', 'name': 'Lap Builders', 'url': SITE + '/', 'logo': SITE + '/img/logo-512.png'}
     if EMAIL: game_ld['publisher']['email'] = EMAIL
@@ -290,7 +290,7 @@ def page(code):
       <h2>{t['race_h']}</h2>
       <p>{t['race_p']}</p>
     </div>
-    <div class="shot"><video class="vid" muted loop playsinline preload="none" width="1280" height="720" poster="{V('/vid/dino-poster.webp')}" aria-label="{t['video_alt']}" data-src="{V(f'/vid/dino-{code}.mp4')}"></video></div>
+    <div class="shot"><video class="vid" muted loop playsinline preload="none" width="1280" height="720" poster="{V('/vid/dino-poster.webp')}" aria-label="{t['video_alt']}" data-src="{V('/vid/dino-kaos-1080.mp4')}" data-kucuk="{V('/vid/dino-kaos-720.mp4')}" data-h264="{V('/vid/dino-kaos-720-h264.mp4')}"></video></div>
   </div>
   <div class="minis">{race_list}</div>
   <div class="chaos">
@@ -346,6 +346,8 @@ def page(code):
 <script>
 (function(){{
   var vid=document.querySelector('video[data-src]');
+  if(vid){{var av1=vid.canPlayType('video/mp4; codecs="av01.0.09M.10"');
+    if(!av1) vid.dataset.src=vid.dataset.h264; else if(vid.clientWidth*(window.devicePixelRatio||1)<1300) vid.dataset.src=vid.dataset.kucuk}}
   if(vid&&'IntersectionObserver' in window){{new IntersectionObserver(function(es,o){{es.forEach(function(e){{if(e.isIntersecting){{vid.src=vid.dataset.src;vid.play().catch(function(){{}});o.disconnect()}}}})}},{{rootMargin:'200px'}}).observe(vid)}}else if(vid){{vid.src=vid.dataset.src;vid.autoplay=true}}
   var v=document.querySelectorAll('.ver');
   fetch('/indir/surum.txt',{{cache:'no-store'}}).then(function(r){{return r.ok?r.text():''}}).then(function(s){{
