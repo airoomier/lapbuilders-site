@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /indir/
+
+Sitemap: https://lapbuilders.com/sitemap.xml

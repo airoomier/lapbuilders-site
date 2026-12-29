@@ -4,24 +4,141 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lap Builders — Build tracks together. Race them in seconds.</title>
-<meta name="description" content="Lap Builders is a multiplayer racing game where friends build a track together in real time, then race it in seconds. Coming to Steam.">
+<meta name="description" content="Lap Builders is a free multiplayer racing game for Windows. Up to 8 friends build a race track together in real time, then race it in seconds — online through Steam or on your local network.">
+<link rel="canonical" href="https://lapbuilders.com/">
+<link rel="alternate" hreflang="en" href="https://lapbuilders.com/"><link rel="alternate" hreflang="tr" href="https://lapbuilders.com/tr/"><link rel="alternate" hreflang="x-default" href="https://lapbuilders.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lap Builders">
+<meta property="og:title" content="Lap Builders — Build tracks together. Race them in seconds.">
+<meta property="og:description" content="Lap Builders is a free multiplayer racing game for Windows. Up to 8 friends build a race track together in real time, then race it in seconds — online through Steam or on your local network.">
+<meta property="og:url" content="https://lapbuilders.com/">
+<meta property="og:image" content="https://lapbuilders.com/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111318">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; text-align:center; padding:24px;
-         background: radial-gradient(1200px 600px at 70% -10%, #2a1a12 0%, #111318 55%); color:#e9ecf2; font-family:Barlow, system-ui, sans-serif; }
-  h1 { font-family:"Barlow Condensed", sans-serif; font-weight:800; font-size:clamp(48px, 10vw, 96px); margin:0; letter-spacing:1px; }
-  h1 span { color:#ff6a2b; }
-  p { font-size:clamp(18px, 3vw, 24px); color:#c7cdd8; margin:8px 0 28px; }
-  .soon { display:inline-block; border:1px solid #2a2f3a; border-radius:999px; padding:8px 18px; color:#9aa3b2; font-size:15px; }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/img/hero.webp" imagesrcset="/img/hero-s.webp 800w, /img/hero.webp 1600w" imagesizes="100vw">
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Lap Builders", "url": "https://lapbuilders.com/", "description": "Lap Builders is a free multiplayer racing game for Windows. Up to 8 friends build a race track together in real time, then race it in seconds — online through Steam or on your local network.", "inLanguage": ["en", "tr"], "gamePlatform": "PC", "operatingSystem": "Windows", "applicationCategory": "Game", "genre": ["Racing", "Arcade", "Party"], "playMode": ["MultiPlayer", "SinglePlayer"], "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 8}, "image": "https://lapbuilders.com/img/og.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "sameAs": ["https://www.youtube.com/@lapbuilders", "https://www.tiktok.com/@lapbuilders", "https://www.instagram.com/lapbuilders/"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Lap Builders free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The game is free, with every ready-made track, car and editor piece included. Paid expansions may come later, but only with new content."}}, {"@type": "Question", "name": "What do I need to play?", "acceptedAnswer": {"@type": "Answer", "text": "A Windows 64-bit PC. To play online with friends, keep Steam running: invites go through Steam. On a local network, friends can join with an invite code."}}, {"@type": "Question", "name": "How many players?", "acceptedAnswer": {"@type": "Answer", "text": "Up to 8 in one race. Bots fill the empty seats, so you can also play alone."}}, {"@type": "Question", "name": "Is it on Steam?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet. The Steam page is coming soon. Until then you can play the free early test build from this site."}}, {"@type": "Question", "name": "Windows says “unknown publisher”. Is it safe?", "acceptedAnswer": {"@type": "Answer", "text": "The test build is not code-signed yet, so Windows SmartScreen warns about it. Click “More info” → “Run anyway”. Download it only from lapbuilders.com."}}, {"@type": "Question", "name": "Will I lose my tracks when I update?", "acceptedAnswer": {"@type": "Answer", "text": "No. Delete the old folder and unzip the new one; your tracks and settings are kept."}}]}</script>
 </head>
 <body>
-<main>
-  <h1>LAP <span>BUILDERS</span></h1>
-  <p>Build tracks together. Race them in seconds.</p>
-  <div class="soon">Coming to Steam · Steam'de yakında</div>
-</main>
+<div id="suggest" class="suggest" hidden><span>Bu sayfanın Türkçesi var.</span><a href="/tr/" hreflang="tr">Türkçe’ye geç</a><button type="button" aria-label="Close">×</button></div>
+<header class="top">
+  <a class="logo" href="/">LAP <span>BUILDERS</span></a>
+  <nav><a href="#build">Build</a><a href="#race">Race</a><a href="#tracks">Tracks</a><a href="#garage">Garage</a><a href="#faq">FAQ</a></nav>
+  <a class="lang" href="/tr/" hreflang="tr" lang="tr">Türkçe</a>
+  <a class="btn sm" href="/indir/LapBuilders-Windows.zip">Download</a>
+</header>
+
+<section class="hero">
+  <img class="bg" src="/img/hero.webp" srcset="/img/hero-s.webp 800w, /img/hero.webp 1600w" sizes="100vw" alt="Lap Builders" loading="eager" fetchpriority="high" decoding="async" width="1600" height="900">
+  <div class="hero-in">
+    <p class="badge">Free · Early test build · Coming to Steam</p>
+    <h1>Build tracks together.<br><em>Race them in seconds.</em></h1>
+    <p class="lead">Lap Builders is a free multiplayer racing game. Up to 8 friends build one track at the same time, then jump in and race it — online through Steam or on your local network.</p>
+    <div class="ctas">
+      <a class="btn" href="/indir/LapBuilders-Windows.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14l-4.5-4.5M4 17v3h16v-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Download the free test build</a>
+      <a class="btn ghost" href="#install">How to install</a>
+    </div>
+    <p class="meta">Windows 64-bit · about 40 MB · always the latest version<span class="ver"></span></p>
+  </div>
+</section>
+<div class="stripe" aria-hidden="true"></div>
+
+<section class="facts"><div class="fact"><b>8</b><span>players online or on LAN</span></div><div class="fact"><b>10</b><span>ready-made tracks</span></div><div class="fact"><b>23</b><span>vehicles, from karts to a hovercar</span></div><div class="fact"><b>0</b><span>price: it’s free</span></div></section>
+
+<section id="build" class="block">
+  <div class="split">
+    <div class="txt">
+      <p class="kicker">Build</p>
+      <h2>One track, everyone building it at once</h2>
+      <p>Host a game, press <b>Build together</b> and every player edits the same track live: roads, ramps, loops, bridges, boost pads, traps and scenery. When it looks good, one click turns it into a race.</p>
+      <ul class="ticks"><li>Click to pick a piece, click again to place it; drag to lay road</li><li>Multi-level roads, overpasses, loops and jumps</li><li>Copy, paste, mirror and a scenery brush</li><li>Settings from sunny fields to a city above the clouds</li></ul>
+    </div>
+    <div class="shot"><img class="" src="/img/editor.webp" srcset="/img/editor-s.webp 800w, /img/editor.webp 1600w" sizes="(max-width: 800px) 100vw, 50vw" alt="One track, everyone building it at once" loading="lazy" decoding="async" width="1600" height="900"></div>
+  </div>
+  <div class="pair">
+    <div class="card"><img class="" src="/img/draw.webp" srcset="/img/draw-s.webp 800w, /img/draw.webp 1600w" sizes="(max-width: 800px) 100vw, 50vw" alt="Draw and race" loading="lazy" decoding="async" width="1600" height="900"><h3>Draw and race</h3><p>No time to build? Draw a loop with your mouse and it snaps into a track with a start line, ready to race.</p></div>
+    <div class="card code"><div class="codebox"><span>LB-7K2Q</span></div><h3>Share it with a code</h3><p>Every track gets a short code like <b>LB-7K2Q</b>. Upload it to the Steam Workshop and friends can race it straight away.</p></div>
+  </div>
+</section>
+
+<section id="race" class="block alt">
+  <div class="split rev">
+    <div class="txt">
+      <p class="kicker">Race</p>
+      <h2>Arcade racing with a lot of chaos</h2>
+      <p>Grip-and-drift arcade handling, 8 cars on the grid and bots that fill any empty seats. Every car drives the same, so the race is about skill, not what you unlocked.</p>
+    </div>
+    <div class="shot"><img class="" src="/img/race-classic.webp" srcset="/img/race-classic-s.webp 800w, /img/race-classic.webp 1600w" sizes="(max-width: 800px) 100vw, 50vw" alt="Arcade racing with a lot of chaos" loading="lazy" decoding="async" width="1600" height="900"></div>
+  </div>
+  <div class="minis"><div class="mini"><h4>Time trial</h4><p>Race your own ghost and the weekly Steam leaderboard.</p></div><div class="mini"><h4>Track of the Week</h4><p>A new featured track every week, right in the main menu.</p></div><div class="mini"><h4>Your Turn party mode</h4><p>Each round everyone gets 3 cards: extend the track, set traps, then race the growing track.</p></div><div class="mini"><h4>Traps on or off</h4><p>Pendulums, oil, tornadoes and a hungry T-Rex — or a clean race. The host decides.</p></div></div>
+  <div class="chaos">
+    <div class="chaos-txt"><h3>Things go wrong, loudly</h3><p>Tsunamis, avalanches, lightning, raptors and swinging traps turn every lap into a story. Turn chaos off in the lobby if you just want to race.</p></div>
+    <div class="mosaic">
+      <img class="m1" src="/img/chaos-trex.webp" srcset="/img/chaos-trex-s.webp 800w, /img/chaos-trex.webp 1600w" sizes="(max-width: 800px) 100vw, 40vw" alt="T-Rex" loading="lazy" decoding="async" width="1600" height="900">
+      <img class="m2" src="/img/chaos-wave.webp" srcset="/img/chaos-wave-s.webp 800w, /img/chaos-wave.webp 1600w" sizes="(max-width: 800px) 50vw, 20vw" alt="Tsunami" loading="lazy" decoding="async" width="1600" height="900">
+      <img class="m3" src="/img/chaos-flip.webp" srcset="/img/chaos-flip-s.webp 800w, /img/chaos-flip.webp 1600w" sizes="(max-width: 800px) 50vw, 20vw" alt="Crash" loading="lazy" decoding="async" width="1600" height="900">
+      <img class="m4" src="/img/chaos-trap.webp" srcset="/img/chaos-trap-s.webp 800w, /img/chaos-trap.webp 1600w" sizes="(max-width: 800px) 50vw, 20vw" alt="Trap" loading="lazy" decoding="async" width="1600" height="900">
+      <img class="m5" src="/img/race-kart.webp" srcset="/img/race-kart-s.webp 800w, /img/race-kart.webp 1600w" sizes="(max-width: 800px) 50vw, 20vw" alt="Kart" loading="lazy" decoding="async" width="1600" height="900">
+    </div>
+  </div>
+</section>
+
+<section id="tracks" class="block">
+  <div class="head"><p class="kicker">Tracks</p><h2>10 tracks to start with</h2><p>From a 5.8 km grand prix to a canyon full of loops. Or ignore them all and build your own.</p></div>
+  <div class="tracks"><figure class="track"><img class="" src="/img/t-gp.webp" srcset="/img/t-gp-s.webp 800w, /img/t-gp.webp 1600w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw" alt="Grand Prix" loading="lazy" decoding="async" width="1600" height="900"><figcaption><b>Grand Prix</b><span>5.8 km of chicanes, hairpins, a bridge and a pit lane</span></figcaption></figure><figure class="track"><img class="" src="/img/t-canyon.webp" srcset="/img/t-canyon-s.webp 800w, /img/t-canyon.webp 1600w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw" alt="Stunt Canyon" loading="lazy" decoding="async" width="1600" height="900"><figcaption><b>Stunt Canyon</b><span>Loops, corkscrews, jumps and three-level bridges</span></figcaption></figure><figure class="track"><img class="" src="/img/t-future.webp" srcset="/img/t-future-s.webp 800w, /img/t-future.webp 1600w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw" alt="Future City" loading="lazy" decoding="async" width="1600" height="900"><figcaption><b>Future City</b><span>A skyway above the clouds, with a light-ring loop</span></figcaption></figure><figure class="track"><img class="" src="/img/t-dino.webp" srcset="/img/t-dino-s.webp 800w, /img/t-dino.webp 1600w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw" alt="Dino Valley" loading="lazy" decoding="async" width="1600" height="900"><figcaption><b>Dino Valley</b><span>Jungle dirt roads, a T-Rex and a volcano</span></figcaption></figure><figure class="track"><img class="" src="/img/t-harbor.webp" srcset="/img/t-harbor-s.webp 800w, /img/t-harbor.webp 1600w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw" alt="Harbor City" loading="lazy" decoding="async" width="1600" height="900"><figcaption><b>Harbor City</b><span>Neon streets, an opening bridge and a tsunami</span></figcaption></figure><figure class="track"><img class="" src="/img/t-mountain.webp" srcset="/img/t-mountain-s.webp 800w, /img/t-mountain.webp 1600w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw" alt="Mountain Village" loading="lazy" decoding="async" width="1600" height="900"><figcaption><b>Mountain Village</b><span>Cliff roads, ice, avalanches and a ski jump</span></figcaption></figure><figure class="track"><img class="" src="/img/chaos-tornado.webp" srcset="/img/chaos-tornado-s.webp 800w, /img/chaos-tornado.webp 1600w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw" alt="Flood Valley" loading="lazy" decoding="async" width="1600" height="900"><figcaption><b>Flood Valley</b><span>Floods, old bridges, lightning and a tornado</span></figcaption></figure><figure class="track"><img class="" src="/img/t-forest.webp" srcset="/img/t-forest-s.webp 800w, /img/t-forest.webp 1600w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw" alt="Forest Track" loading="lazy" decoding="async" width="1600" height="900"><figcaption><b>Forest Track</b><span>Mud, creek crossings and the odd bear</span></figcaption></figure></div>
+</section>
+
+<section id="garage" class="block alt">
+  <div class="head"><p class="kicker">Garage</p><h2>Pick a car, paint it your colour</h2><p>Karts, coupes, sports cars, buggies, a formula car, a hovercar and a motorbike. Your car and driver are painted in your team colour. Looks never change how a car drives.</p></div>
+  <div class="garage">
+    <img class="g1" src="/img/garage-gt.webp" srcset="/img/garage-gt-s.webp 800w, /img/garage-gt.webp 1600w" sizes="(max-width: 800px) 100vw, 33vw" alt="Spark GT" loading="lazy" decoding="async" width="1600" height="900">
+    <img class="g2" src="/img/garage-buggy.webp" srcset="/img/garage-buggy-s.webp 800w, /img/garage-buggy.webp 1600w" sizes="(max-width: 800px) 100vw, 33vw" alt="Buggy" loading="lazy" decoding="async" width="1600" height="900">
+    <img class="g3" src="/img/garage-all.webp" srcset="/img/garage-all-s.webp 800w, /img/garage-all.webp 1600w" sizes="(max-width: 800px) 100vw, 33vw" alt="Cars" loading="lazy" decoding="async" width="1600" height="900">
+  </div>
+  <figure class="drivers"><img class="" src="/img/drivers.webp" srcset="/img/drivers-s.webp 800w, /img/drivers.webp 1600w" sizes="(max-width: 1100px) 100vw, 1100px" alt="Meet the drivers" loading="lazy" decoding="async" width="1600" height="900"><figcaption>Meet the drivers</figcaption></figure>
+</section>
+
+<section id="faq" class="block">
+  <div class="faqwrap">
+    <div class="head"><p class="kicker">FAQ</p><h2>Questions</h2></div>
+    <div class="faq"><details><summary>Is Lap Builders free?</summary><p>Yes. The game is free, with every ready-made track, car and editor piece included. Paid expansions may come later, but only with new content.</p></details><details><summary>What do I need to play?</summary><p>A Windows 64-bit PC. To play online with friends, keep Steam running: invites go through Steam. On a local network, friends can join with an invite code.</p></details><details><summary>How many players?</summary><p>Up to 8 in one race. Bots fill the empty seats, so you can also play alone.</p></details><details><summary>Is it on Steam?</summary><p>Not yet. The Steam page is coming soon. Until then you can play the free early test build from this site.</p></details><details><summary>Windows says “unknown publisher”. Is it safe?</summary><p>The test build is not code-signed yet, so Windows SmartScreen warns about it. Click “More info” → “Run anyway”. Download it only from lapbuilders.com.</p></details><details><summary>Will I lose my tracks when I update?</summary><p>No. Delete the old folder and unzip the new one; your tracks and settings are kept.</p></details></div>
+  </div>
+</section>
+
+<section id="install" class="final">
+  <h2>Grab some friends and build something silly.</h2>
+  <a class="btn big" href="/indir/LapBuilders-Windows.zip">Download the free test build</a>
+  <p class="meta">Windows 64-bit · about 40 MB · always the latest version<span class="ver"></span></p>
+  <div class="install"><h3>Install in 3 steps</h3><ol><li><b>Unzip</b> the file into a folder (don’t run it from inside the zip).</li><li>Keep <b>Steam</b> running if you want to play online with friends.</li><li>Open <code>Lap Builders.exe</code>. If Windows warns you: <b>More info → Run anyway</b>.</li></ol></div>
+</section>
+
+<footer class="foot">
+  <div class="links"><p>Follow the game</p><a class="soc" href="https://www.youtube.com/@lapbuilders" rel="me noopener" target="_blank" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8ZM9.7 15V9l5.8 3-5.8 3Z"/></svg><span>YouTube</span></a><a class="soc" href="https://www.tiktok.com/@lapbuilders" rel="me noopener" target="_blank" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.3 6.3 0 1 0 5.4 6.2V8.6a8 8 0 0 0 4.6 1.5V6.7a4.6 4.6 0 0 1-4.6-4.7Z"/></svg><span>TikTok</span></a><a class="soc" href="https://www.instagram.com/lapbuilders/" rel="me noopener" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3A4.7 4.7 0 1 0 16.7 12 4.7 4.7 0 0 0 12 7.3Zm0 7.7a3 3 0 1 1 3-3 3 3 0 0 1-3 3Zm6-7.9a1.1 1.1 0 1 1-1.1-1.1A1.1 1.1 0 0 1 18 7.1ZM21.9 8a5.4 5.4 0 0 0-1.5-3.9A5.5 5.5 0 0 0 16.6 2.6C15 2.5 9 2.5 7.4 2.6a5.5 5.5 0 0 0-3.9 1.5A5.4 5.4 0 0 0 2 8c-.1 1.6-.1 6.4 0 8a5.4 5.4 0 0 0 1.5 3.9 5.5 5.5 0 0 0 3.9 1.5c1.6.1 7.6.1 9.2 0a5.4 5.4 0 0 0 3.9-1.5 5.5 5.5 0 0 0 1.5-3.9c.1-1.6.1-6.4 0-8Zm-2 9.7a3.1 3.1 0 0 1-1.8 1.8c-1.2.5-4.1.4-5.5.4s-4.3.1-5.5-.4a3.1 3.1 0 0 1-1.8-1.8c-.5-1.2-.4-4.1-.4-5.5s-.1-4.3.4-5.5A3.1 3.1 0 0 1 6.5 4.5c1.2-.5 4.1-.4 5.5-.4s4.3-.1 5.5.4a3.1 3.1 0 0 1 1.8 1.8c.5 1.2.4 4.1.4 5.5s.1 4.3-.4 5.5Z"/></svg><span>Instagram</span></a></div>
+  <div class="links"><p>Contact</p><a class="soc" href="mailto:hello@lapbuilders.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2.4V17h16V7.4l-8 5.3-8-5.3ZM5.6 7l6.4 4.2L18.4 7H5.6Z"/></svg><span>hello@lapbuilders.com</span></a></div>
+  <div class="small"><a class="logo" href="/">LAP <span>BUILDERS</span></a><p>Lap Builders is an independent game made in Türkiye.</p>
+  <p><a href="/" hreflang="en" lang="en">English</a> · <a href="/tr/" hreflang="tr" lang="tr">Türkçe</a></p><p>© 2026 Lap Builders</p></div>
+</footer>
+<script>
+(function(){
+  var v=document.querySelectorAll('.ver');
+  fetch('/indir/surum.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(s){
+    s=(s||'').trim().split(' · ')[0]; if(s&&s.length<30) v.forEach(function(e){e.textContent=' · version '+s});
+  }).catch(function(){});
+  try{
+    var other='tr', nav=(navigator.languages||[navigator.language||'']).join(',').toLowerCase();
+    var want = other==='tr' ? /(^|,)tr/.test(nav) : !/(^|,)tr/.test(nav);
+    if(want && !localStorage.getItem('lb-lang-dismiss')){
+      var b=document.getElementById('suggest'); b.hidden=false;
+      b.querySelector('button').onclick=function(){b.hidden=true; try{localStorage.setItem('lb-lang-dismiss','1')}catch(e){}};
+    }
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
