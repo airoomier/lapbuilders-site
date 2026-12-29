@@ -1,0 +1,24 @@
+# Lap Builders
+
+> Lap Builders is a free multiplayer arcade racing game for Windows PC, made by independent developer Gürer Ilgar (Türkiye). Up to 8 players build a race track together in real time in a co-op editor, then race it in seconds, online through Steam or on a local network. Tagline: "Build tracks together. Race them in seconds."
+
+## Facts
+- Genre: arcade racing, party, track builder
+- Platform: Windows PC; Steam page coming soon
+- Price: free (all tracks, cars and editor pieces included); paid expansions may come later with new content only
+- Players: 1–8; online via Steam invites or LAN with an invite code; bots fill empty seats
+- Modes: race, Build together (live co-op track editor), Draw and race (draw a loop with the mouse, it becomes a track), time trial with ghost and weekly Steam leaderboard, Track of the Week, "Your Turn" party mode (each round: extend the track, set traps, race)
+- Content: 10 ready-made tracks (Grand Prix 5.8 km, Stunt Canyon, Future City, Dino Valley, Harbor City, Mountain Village, Flood Valley, Forest Track, Coastal Curves, Training), 23 vehicles from karts to a hovercar and a motorbike
+- Traps and chaos events (T-Rex, tsunami, avalanche, tornado, swinging traps) can be switched off by the host
+- Every car drives the same: looks never change handling
+- Track sharing: short track codes (e.g. LB-7K2Q) and Steam Workshop
+- Languages: English, Turkish
+- Status: free early test build, downloadable at https://lapbuilders.com/indir/LapBuilders-Windows.zip
+
+## Pages
+- [Lap Builders (English)](https://lapbuilders.com/)
+- [Lap Builders (Türkçe)](https://lapbuilders.com/tr/)
+- [Developer: Gürer Ilgar](https://www.gurerilgar.com/en/)
+
+## Contact
+- hello@lapbuilders.com

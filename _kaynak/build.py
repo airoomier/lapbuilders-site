@@ -5,7 +5,7 @@ Metinler aşağıdaki T sözlüğünde; yeni dil = yeni sözlük + LANGS'e ekle.
 import json, os, sys, html, hashlib
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '.'
-CSSV = hashlib.md5(open(os.path.join(ROOT, 'site.css'), 'rb').read()).hexdigest()[:8]  # önbellek kırıcı
+CSS = open(os.path.join(ROOT, 'site.css'), encoding='utf-8').read().replace('\n', '')  # sayfaya gömülür (ek istek yok)
 SITE = 'https://lapbuilders.com'
 ZIP = '/indir/LapBuilders-Windows.zip'
 SOCIAL = {  # Gürer onaylayacak: hesap adları
@@ -53,8 +53,17 @@ T = {
   'garage_k': 'Garage', 'garage_h': 'Pick a car, paint it your colour',
   'garage_p': 'Karts, coupes, sports cars, buggies, a formula car, a hovercar and a motorbike. Your car and driver are painted in your team colour. Looks never change how a car drives.',
   'drivers_cap': 'Meet the drivers',
+  'glance_h': 'Lap Builders at a glance',
+  'glance': [('What it is', 'A free multiplayer arcade racing game where friends build a race track together in real time, then race it.'),
+             ('Developer', 'Gürer Ilgar, independent developer in Türkiye'), ('Platform', 'Windows PC (Steam page coming soon)'),
+             ('Price', 'Free; every track, car and editor piece included'), ('Players', '1–8, online through Steam or on a local network (LAN), bots fill empty seats'),
+             ('Modes', 'Race, Build together (co-op track editor), Time trial with ghost, Track of the Week, Your Turn party mode'),
+             ('Content', '10 ready-made tracks, 23 vehicles, traps and chaos events, Steam Workshop sharing with track codes'),
+             ('Languages', 'English, Turkish'), ('Status', 'Free early test build, downloadable from lapbuilders.com')],
   'faq_k': 'FAQ', 'faq_h': 'Questions',
   'faq': [
+    ('What is Lap Builders?', 'Lap Builders is a free multiplayer arcade racing game for Windows by independent developer Gürer Ilgar. Up to 8 players build a race track together in real time, then race it in seconds, online through Steam or on a local network.'),
+    ('Is there a racing game where you build your own tracks with friends?', 'Yes, that is the idea behind Lap Builders: an arcade racer where you and your friends design the track together in a live co-op editor, add loops, jumps and traps, then race on it straight away.'),
     ('Is Lap Builders free?', 'Yes. The game is free, with every ready-made track, car and editor piece included. Paid expansions may come later, but only with new content.'),
     ('What do I need to play?', 'A Windows 64-bit PC. To play online with friends, keep Steam running: invites go through Steam. On a local network, friends can join with an invite code.'),
     ('How many players?', 'Up to 8 in one race. Bots fill the empty seats, so you can also play alone.'),
@@ -96,8 +105,17 @@ T = {
   'garage_k': 'Garaj', 'garage_h': 'Arabanı seç, kendi rengine boya',
   'garage_p': 'Kartlar, klasik coupe’ler, spor arabalar, buggy’ler, bir formül arabası, bir hover araba ve bir motosiklet. Araban ve sürücün takım rengine boyanır. Görünüş sürüşü hiç değiştirmez.',
   'drivers_cap': 'Sürücülerle tanış',
+  'glance_h': 'Kısaca Lap Builders',
+  'glance': [('Nedir', 'Arkadaşların bir yarış pistini canlı olarak birlikte kurup sonra o pistte yarıştığı ücretsiz, çok oyunculu bir arcade yarış oyunu.'),
+             ('Geliştirici', 'Gürer Ilgar, Türkiye’den bağımsız geliştirici'), ('Platform', 'Windows PC (Steam sayfası yakında)'),
+             ('Fiyat', 'Ücretsiz; bütün pistler, arabalar ve editör parçaları dahil'), ('Oyuncu', '1–8 kişi, Steam üzerinden internette ya da yerel ağda (LAN); boş yerleri botlar doldurur'),
+             ('Modlar', 'Yarış, Birlikte kur (ortak pist editörü), hayaletli zaman yarışı, Haftanın Pisti, Sıra Sende parti modu'),
+             ('İçerik', '10 hazır pist, 23 araç, tuzaklar ve kaos olayları, pist kodlarıyla Steam Workshop paylaşımı'),
+             ('Diller', 'Türkçe, İngilizce'), ('Durum', 'Ücretsiz erken test sürümü, lapbuilders.com’dan indirilebilir')],
   'faq_k': 'SSS', 'faq_h': 'Sorular',
   'faq': [
+    ('Lap Builders nedir?', 'Lap Builders, bağımsız geliştirici Gürer Ilgar’ın Windows için yaptığı ücretsiz, çok oyunculu bir arcade yarış oyunu. 8 oyuncuya kadar bir yarış pistini canlı olarak birlikte kurar, sonra Steam üzerinden internette ya da yerel ağda saniyeler içinde o pistte yarışır.'),
+    ('Arkadaşlarla pist kurup yarışılan bir oyun var mı?', 'Evet, Lap Builders tam olarak bunun için yapıldı: arkadaşlarınla ortak bir editörde pisti birlikte kurar, looping, atlama ve tuzak eklersin, sonra hemen o pistte yarışırsınız.'),
     ('Lap Builders ücretsiz mi?', 'Evet. Oyun ücretsiz; bütün hazır pistler, arabalar ve editör parçaları dahil. İleride ücretli paketler gelebilir, ama yalnızca yeni içerikle.'),
     ('Oynamak için ne gerekiyor?', 'Windows 64-bit bir bilgisayar. Arkadaşlarla internetten oynamak için Steam açık olmalı: davetler Steam üzerinden gelir. Yerel ağda arkadaşların davet koduyla katılabilir.'),
     ('Kaç kişi oynanıyor?', 'Bir yarışta en fazla 8 kişi. Boş yerleri botlar doldurur; tek başına da oynayabilirsin.'),
@@ -152,12 +170,13 @@ def page(code):
     nav = ''.join(f'<a href="{h}">{n}</a>' for h, n in t['nav'])
     facts = ''.join(f'<div class="fact"><b>{n}</b><span>{l}</span></div>' for n, l in t['facts'])
     build_list = ''.join(f'<li>{x}</li>' for x in t['build_list'])
-    race_list = ''.join(f'<div class="mini"><h4>{a}</h4><p>{b}</p></div>' for a, b in t['race_list'])
+    race_list = ''.join(f'<div class="mini"><h3>{a}</h3><p>{b}</p></div>' for a, b in t['race_list'])
     tracks = ''.join(
         f'<figure class="track">{pic(img, (tn if tr_ else en), sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw")}'
         f'<figcaption><b>{tn if tr_ else en}</b><span>{dt if tr_ else de}</span></figcaption></figure>'
         for img, en, tn, de, dt in TRACKS)
     faq = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in t['faq'])
+    glance = ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in t['glance'])
     install = ''.join(f'<li>{x}</li>' for x in t['install'])
     social = ''.join(
         f'<a class="soc" href="{u}" rel="me noopener" target="_blank" aria-label="{n}"><svg viewBox="0 0 24 24" aria-hidden="true">{ICON[n]}</svg><span>{n}</span></a>'
@@ -174,7 +193,13 @@ def page(code):
                'image': SITE + '/img/og.jpg', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
                'sameAs': list(SOCIAL.values()),
                'author': {'@type': 'Person', 'name': 'Gürer Ilgar', 'url': t['dev_url']}}
-    ld = json.dumps(game_ld, ensure_ascii=False) + '</script><script type="application/ld+json">' + json.dumps(faq_ld, ensure_ascii=False)
+    game_ld['screenshot'] = [SITE + f'/img/{n}.webp' for n in ('hero', 'editor', 'garage-all', 't-dino', 't-canyon')]
+    game_ld['trailer'] = {'@type': 'VideoObject', 'name': t['video_alt'], 'description': t['video_alt'],
+                          'thumbnailUrl': SITE + '/vid/dino-poster.jpg', 'contentUrl': SITE + f'/vid/dino-{code}.mp4',
+                          'uploadDate': '2026-12-29', 'duration': 'PT14S'}
+    game_ld['publisher'] = {'@type': 'Organization', 'name': 'Lap Builders', 'url': SITE + '/', 'logo': SITE + '/img/logo-512.png', 'email': EMAIL}
+    site_ld = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Lap Builders', 'url': SITE + path, 'inLanguage': t['lang']}
+    ld = json.dumps(site_ld, ensure_ascii=False) + '</script><script type="application/ld+json">' + json.dumps(game_ld, ensure_ascii=False) + '</script><script type="application/ld+json">' + json.dumps(faq_ld, ensure_ascii=False)
 
     return f'''<!DOCTYPE html>
 <html lang="{t['lang']}">
@@ -194,13 +219,18 @@ def page(code):
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="{t['locale']}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{html.escape(t['title'])}">
+<meta name="twitter:description" content="{html.escape(t['desc'])}">
+<meta name="twitter:image" content="{SITE}/img/og.jpg">
+<meta name="author" content="Gürer Ilgar">
+<meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1">
+<link rel="apple-touch-icon" href="/img/logo-180.png">
 <meta name="theme-color" content="#111318">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff" href="/fonts/barlowc-700.woff" crossorigin>
+<link rel="preload" as="font" type="font/woff" href="/fonts/barlow-400.woff" crossorigin>
 <link rel="preload" as="image" href="{V('/img/hero.webp')}" imagesrcset="{srcset('hero')}" imagesizes="100vw">
-<link rel="stylesheet" href="/site.css?v={CSSV}">
+<style>{CSS}</style>
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
@@ -252,8 +282,7 @@ def page(code):
       <h2>{t['race_h']}</h2>
       <p>{t['race_p']}</p>
     </div>
-    <div class="shot"><video class="vid" autoplay muted loop playsinline preload="metadata" poster="{V('/vid/dino-poster.jpg')}" aria-label="{t['video_alt']}">
-      <source src="{V(f'/vid/dino-{code}.mp4')}" type="video/mp4"></video></div>
+    <div class="shot"><video class="vid" muted loop playsinline preload="none" width="1280" height="720" poster="{V('/vid/dino-poster.webp')}" aria-label="{t['video_alt']}" data-src="{V(f'/vid/dino-{code}.mp4')}"></video></div>
   </div>
   <div class="minis">{race_list}</div>
   <div class="chaos">
@@ -285,6 +314,8 @@ def page(code):
 
 <section id="faq" class="block">
   <div class="faqwrap">
+    <h2 class="glance-h">{t['glance_h']}</h2>
+    <dl class="glance">{glance}</dl>
     <div class="head"><p class="kicker">{t['faq_k']}</p><h2>{t['faq_h']}</h2></div>
     <div class="faq">{faq}</div>
   </div>
@@ -306,6 +337,8 @@ def page(code):
 </footer>
 <script>
 (function(){{
+  var vid=document.querySelector('video[data-src]');
+  if(vid&&'IntersectionObserver' in window){{new IntersectionObserver(function(es,o){{es.forEach(function(e){{if(e.isIntersecting){{vid.src=vid.dataset.src;vid.play().catch(function(){{}});o.disconnect()}}}})}},{{rootMargin:'200px'}}).observe(vid)}}else if(vid){{vid.src=vid.dataset.src;vid.autoplay=true}}
   var v=document.querySelectorAll('.ver');
   fetch('/indir/surum.txt',{{cache:'no-store'}}).then(function(r){{return r.ok?r.text():''}}).then(function(s){{
     s=(s||'').trim().split(' · ')[0]; if(s&&s.length<30) v.forEach(function(e){{e.textContent=' · {t['ver']} '+s}});
@@ -333,6 +366,8 @@ for code, p in LANGS.items():
 
 with open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8') as f:
     alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{SITE}{q}"/>' for c, q in LANGS.items())
-    urls = ''.join(f'<url><loc>{SITE}{p}</loc>{alts}<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/"/></url>' for p in LANGS.values())
+    import datetime
+    today = datetime.date.today().isoformat()
+    urls = ''.join(f'<url><loc>{SITE}{p}</loc><lastmod>{today}</lastmod>{alts}<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/"/></url>' for p in LANGS.values())
     f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">{urls}</urlset>\n')
 print('ok')
