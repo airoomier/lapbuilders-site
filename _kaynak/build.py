@@ -69,6 +69,7 @@ T = {
   'foot': 'Lap Builders is an independent game made in Türkiye.',
   'other': 'Türkçe', 'suggest': 'Bu sayfanın Türkçesi var.', 'suggest_btn': 'Türkçe’ye geç',
   'ver': 'version',
+  'video_alt': 'Gameplay: racing through Dino Valley',
   'dev': 'Developer', 'dev_url': 'https://www.gurerilgar.com/en/',
  },
  'tr': {
@@ -111,6 +112,7 @@ T = {
   'foot': 'Lap Builders, Türkiye’de yapılan bağımsız bir oyun.',
   'other': 'English', 'suggest': 'This page is available in English.', 'suggest_btn': 'Switch to English',
   'ver': 'sürüm',
+  'video_alt': 'Oynanış: Dinozor Vadisi’nde yarış',
   'dev': 'Geliştirici', 'dev_url': 'https://www.gurerilgar.com/',
  },
 }
@@ -250,7 +252,8 @@ def page(code):
       <h2>{t['race_h']}</h2>
       <p>{t['race_p']}</p>
     </div>
-    <div class="shot">{pic('race-classic', t['race_h'])}</div>
+    <div class="shot"><video class="vid" autoplay muted loop playsinline preload="metadata" poster="{V('/vid/dino-poster.jpg')}" aria-label="{t['video_alt']}">
+      <source src="{V(f'/vid/dino-{code}.mp4')}" type="video/mp4"></video></div>
   </div>
   <div class="minis">{race_list}</div>
   <div class="chaos">
