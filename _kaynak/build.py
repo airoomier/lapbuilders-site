@@ -229,7 +229,9 @@ def page(code):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff" href="/fonts/barlowc-700.woff" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="/fonts/barlow-400.woff" crossorigin>
-<link rel="preload" as="image" href="{V('/img/hero.webp')}" imagesrcset="{srcset('hero')}" imagesizes="100vw">
+<link rel="preload" as="font" type="font/woff" href="/fonts/barlow-500.woff" crossorigin>
+<link rel="preload" as="font" type="font/woff" href="/fonts/barlow-600.woff" crossorigin>
+<link rel="preload" as="image" fetchpriority="high" href="{V('/img/hero.webp')}" imagesrcset="{srcset('hero')}" imagesizes="100vw">
 <style>{CSS}</style>
 <script type="application/ld+json">{ld}</script>
 </head>
@@ -242,6 +244,7 @@ def page(code):
   <a class="btn sm" href="{ZIP}">{'İndir' if tr_ else 'Download'}</a>
 </header>
 
+<main>
 <section class="hero">
   {pic('hero', 'Lap Builders', 'bg', eager=True, sizes='100vw')}
   <div class="hero-in">
@@ -328,6 +331,7 @@ def page(code):
   <div class="install"><h3>{t['install_h']}</h3><ol>{install}</ol></div>
 </section>
 
+</main>
 <footer class="foot">
   <div class="links"><p>{t['follow']}</p>{social}</div>
   <div class="links"><p>{t['contact']}</p>{mail}</div>
