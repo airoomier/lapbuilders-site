@@ -198,7 +198,7 @@ def page(code):
     game_ld['screenshot'] = [SITE + f'/img/{n}.webp' for n in ('hero', 'editor', 'garage-all', 't-dino', 't-canyon')]
     game_ld['trailer'] = {'@type': 'VideoObject', 'name': t['video_alt'], 'description': t['video_alt'],
                           'thumbnailUrl': SITE + '/vid/dino-poster.jpg', 'contentUrl': SITE + '/vid/dino-kaos-720-h264.mp4',
-                          'uploadDate': '2026-12-29', 'duration': 'PT14S'}
+                          'uploadDate': '2026-12-29T16:36:22+03:00', 'duration': 'PT14S'}
     game_ld['publisher'] = {'@type': 'Organization', 'name': 'Lap Builders', 'url': SITE + '/', 'logo': SITE + '/img/logo-512.png'}
     if EMAIL: game_ld['publisher']['email'] = EMAIL
     if SOCIAL: game_ld['sameAs'] = list(SOCIAL.values())
